@@ -31,7 +31,7 @@
       };
     };
   }
-  const cost = document.querySelector('#cost');
+  const cost = document.querySelector('#estimate');
   if (cost) {
     cost.oninput = () => {
       const [rate,hours] = [...cost.querySelectorAll('input')].map(i=>i.valueAsNumber);
