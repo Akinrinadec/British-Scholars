@@ -79,3 +79,16 @@ footer>div strong{margin-bottom:7px;color:#fff}
 .copyright{grid-column:1/-1;margin:18px 0 0;padding-top:23px;border-top:1px solid #1a2d46;color:#778aa2;font-size:12px}
 @media(max-width:920px){.header nav{display:none}.service-hero,.section-intro,.split{grid-template-columns:1fr}.summary-card{max-width:620px}.content-grid{grid-template-columns:1fr 1fr}.related{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.header{padding:0 20px}.header>.button{display:none}.brand strong{font-size:12px}.service-hero,.section{padding-left:22px;padding-right:22px}.content-grid,.resource-list,footer{grid-template-columns:1fr}.content-grid{border-left:0}.content-card{border-left:1px solid var(--line)}footer{padding-left:24px;padding-right:24px}}
+
+.worked{padding:52px 7vw;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;border-bottom:1px solid var(--line);scroll-margin-top:82px}
+.worked h2{font-size:clamp(26px,3vw,38px);line-height:1.16;margin:10px 0 18px}
+.worked p:not(.eyebrow),.quick-links{font-size:16px;color:#415469;line-height:1.7;margin:14px 0}
+.worked a,.quick-links a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.worked details{background:var(--cream);border:none;padding:18px 22px;border-left:4px solid var(--yellow)}
+.worked summary{min-height:28px;padding:3px 0}
+.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.topic-list a{padding:14px 12px;border:1px solid var(--line);text-decoration:none;color:#455c72;font-size:14px;font-weight:400;line-height:1.5}
+.topic-list strong{display:block;font-size:16px;color:var(--navy)}
+.topic-list a:hover,.topic-list a:focus{background:var(--cream)}
+@media(max-width:920px){.worked{grid-template-columns:1fr;gap:14px}}
+@media(max-width:620px){.worked{padding:32px 22px}.topic-list{grid-template-columns:1fr}.service-hero{padding-top:32px;padding-bottom:36px;gap:28px}.service-hero h1{font-size:clamp(32px,9vw,42px);overflow-wrap:anywhere}.service-hero .lead{margin:16px 0 20px;line-height:1.55;font-size:17px}.service-hero .button{white-space:normal;text-align:center}.service-hero .trust{gap:12px;margin-top:18px}.summary-card{padding:22px}.quick-links a{display:inline-block;padding:8px 0}}
