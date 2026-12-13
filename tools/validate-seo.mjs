@@ -72,7 +72,8 @@ for (const file of htmlFiles) {
   for (const match of html.matchAll(/href="([^"]+)"/gi)) {
     const href = match[1];
     if (/^(?:https?:|mailto:|tel:|#)/i.test(href)) continue;
-    const clean = href.split(/[?#]/)[0];
+    const clean = href.split(/[?#]/)[0].replace(/^\//, '');
+    report(!clean.endsWith('.html'), `${file}: link directly to the canonical path instead of ${href}`);
     if (!clean) continue;
     const target = clean.endsWith('.html') || path.extname(clean) ? clean : `${clean}.html`;
     report(fs.existsSync(path.join(root, target)), `${file}: broken local link to ${href}`);
@@ -87,6 +88,12 @@ for (const url of sitemapUrls) {
   const file = canonicalToFile(url);
   report(fs.existsSync(path.join(root, file)), `sitemap.xml: ${url} has no matching HTML file`);
   report(indexableCanonicals.includes(url), `sitemap.xml: ${url} is not an indexable canonical`);
+}
+
+const redirects = fs.readFileSync(path.join(root, '_redirects'), 'utf8').split(/\r?\n/);
+for (const canonical of sitemapUrls) {
+  const route = new URL(canonical).pathname;
+  report(redirects.includes('/' + canonicalToFile(canonical) + ' ' + route + ' 301!'), 'Missing .html redirect for ' + route);
 }
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
