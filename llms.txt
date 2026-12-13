@@ -61,3 +61,11 @@ British Scholars serves families in Dubai and across the United Arab Emirates. T
 
 - [Sitemap](https://britishscholars.ae/sitemap.xml): Index of important public pages.
 - [robots.txt](https://britishscholars.ae/robots.txt): Crawl access information.
+
+## Parent tools and guides
+
+- [GCSE English tutors in Dubai](https://britishscholars.ae/gcse-english-tutors-dubai)
+- [Free Maths check for Years 5–7](https://britishscholars.ae/free-maths-assessment-dubai)
+- [Understanding CAT4 in Dubai](https://britishscholars.ae/cat4-dubai)
+- [School entrance assessments in Dubai](https://britishscholars.ae/school-entrance-assessments-dubai)
+- [Home tutors in Dubai](https://britishscholars.ae/home-tutors-dubai)
