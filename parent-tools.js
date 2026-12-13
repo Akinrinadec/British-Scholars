@@ -36,7 +36,7 @@
     cost.oninput = () => {
       const [rate,hours] = [...cost.querySelectorAll('input')].map(i=>i.valueAsNumber);
       const tuition = rate*hours;
-      cost.querySelector('output').textContent = cost.checkValidity() ?
+      cost.querySelector('output').textContent = [...cost.querySelectorAll('input')].every(input => input.checkValidity()) ?
         'Lessons AED '+tuition.toLocaleString('en-GB')+' · Including the AED 200 matching fee if you proceed, AED '+(tuition+200).toLocaleString('en-GB') : 'Enter a positive rate and number of hours.';
     };
     cost.oninput();
