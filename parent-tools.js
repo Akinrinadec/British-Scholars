@@ -32,7 +32,7 @@
     };
   }
   const cost = document.querySelector('#estimate');
-  if (cost) {
+  if (cost && !cost.hasAttribute('data-budget-calculator')) {
     cost.oninput = () => {
       const [rate,hours] = [...cost.querySelectorAll('input')].map(i=>i.valueAsNumber);
       const tuition = rate*hours;
