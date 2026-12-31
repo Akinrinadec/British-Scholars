@@ -86,10 +86,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // Propagate an explicit campaign source to the parent enquiry form.
+  var landingSource = new URLSearchParams(window.location.search).get('lead_source') || '';
+  if (!/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(landingSource)) landingSource = '';
+
   document.querySelectorAll('a[href*="tally.so/r/QKOA01"]').forEach(function (link) {
     try {
       var formUrl = new URL(link.href);
-      if (!formUrl.searchParams.has('lead_source')) {
+      // Only rewrite the intended parent form; retain deliberate link-level tags.
+      if (formUrl.hostname !== 'tally.so' || formUrl.pathname !== '/r/QKOA01') return;
+      var linkSource = formUrl.searchParams.get('lead_source');
+      if (landingSource && (!linkSource || linkSource === 'website')) {
+        formUrl.searchParams.set('lead_source', landingSource);
+      } else if (!linkSource) {
         formUrl.searchParams.set('lead_source', 'website');
       }
       link.href = formUrl.toString();
