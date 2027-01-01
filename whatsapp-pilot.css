@@ -1,0 +1,9 @@
+/* Three-page WhatsApp-first pilot; scoped to newly marked elements. */
+.pilot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.pilot-actions .pilot-whatsapp{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.pilot-secondary{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;color:var(--blue,#174f8d);text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:15px}
+.cta .pilot-actions{justify-content:center}
+.cta .pilot-secondary{color:#fff}
+.pilot-whatsapp:focus-visible,.pilot-secondary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.phone-enquiry .pilot-whatsapp{color:var(--navy);background:var(--yellow)}
+@media(max-width:620px){.pilot-actions{align-items:flex-start;flex-direction:column;gap:7px}.pilot-actions .pilot-whatsapp{width:100%}.cta .pilot-actions{align-items:center}.pilot-secondary{font-size:14px}}
