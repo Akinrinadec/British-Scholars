@@ -75,20 +75,28 @@ var whatsappEnquiryMessage = [
 ].join("\n");
 
 document.addEventListener('DOMContentLoaded', function () {
+  // Propagate an explicit campaign source to marked WhatsApp and existing parent enquiry links.
+  var landingSource = new URLSearchParams(window.location.search).get('lead_source') || '';
+  if (!/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(landingSource)) landingSource = '';
+
   document.querySelectorAll('a[href*="wa.me/"]').forEach(function (link) {
     try {
       var whatsappUrl = new URL(link.href);
       whatsappUrl.pathname = '/' + whatsappNumber;
-      whatsappUrl.searchParams.set('text', whatsappEnquiryMessage);
+      var pilotSource = link.getAttribute('data-pilot-source');
+      var pilotContext = link.getAttribute('data-pilot-context');
+      if (pilotSource && pilotContext) {
+        var source = landingSource || pilotSource;
+        whatsappUrl.searchParams.set('text', pilotContext + "\n[Source: " + source + "]");
+        link.setAttribute('data-pilot-resolved-source', source);
+      } else {
+        whatsappUrl.searchParams.set('text', whatsappEnquiryMessage);
+      }
       link.href = whatsappUrl.toString();
     } catch (error) {
       // Leave the original WhatsApp link in place if the URL cannot be parsed.
     }
   });
-
-  // Propagate an explicit campaign source to the parent enquiry form.
-  var landingSource = new URLSearchParams(window.location.search).get('lead_source') || '';
-  if (!/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(landingSource)) landingSource = '';
 
   document.querySelectorAll('a[href*="tally.so/r/QKOA01"]').forEach(function (link) {
     try {
@@ -128,10 +136,16 @@ document.addEventListener('click', function (event) {
   }
 
   if (eventName) {
-    gtag('event', eventName, {
+    var eventData = {
       link_url: link.href,
       link_text: (link.textContent || '').trim(),
       page_path: window.location.pathname
-    });
+    };
+    if (eventName === 'whatsapp_click' && link.getAttribute('data-pilot-source')) {
+      eventData.link_url = 'https://wa.me/' + whatsappNumber;
+      eventData.lead_source = link.getAttribute('data-pilot-resolved-source') || link.getAttribute('data-pilot-source');
+      eventData.cta_position = link.getAttribute('data-pilot-position');
+    }
+    gtag('event', eventName, eventData);
   }
 });
